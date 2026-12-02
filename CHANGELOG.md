@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.0.11](https://github.com/x-ryoppippi/setup-nix/compare/v0.0.10...v0.0.11) - 2026-12-02
+
+### Changes
+- fix(hestia): stop Blacksmith jobs failing setup on the attestation API's anonymous rate limit by @ryoppippi in https://github.com/x-ryoppippi/setup-nix/pull/23
+
 ## [v0.0.10](https://github.com/x-ryoppippi/setup-nix/compare/v0.0.9...v0.0.10) - 2026-11-28
 
 ### Changes
