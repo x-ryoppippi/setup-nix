@@ -1,0 +1,21 @@
+name: Verify the Hestia binary
+description: Download a Hestia release binary unless a cached copy exists, and check its build attestation
+inputs:
+  repository:
+    description: Repository whose releases and attestations provide the binary
+    required: true
+  version:
+    description: Release tag
+    required: true
+  directory:
+    description: Directory holding the cached binary
+    required: true
+  token:
+    description: Token for the attestation lookup
+    required: true
+outputs:
+  binary:
+    description: Path of the verified binary
+runs:
+  using: node24
+  main: main.cjs

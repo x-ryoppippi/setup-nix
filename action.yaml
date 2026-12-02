@@ -128,8 +128,8 @@ runs:
       if: steps.prepare.outputs.backend == 'hestia'
       uses: $/internal/cache-service
 
-    # The key names the exact release; Hestia verifies a restored binary
-    # against its build attestation exactly as it verifies a download.
+    # The key names the exact release; a restored binary passes the same
+    # build-attestation check as a download.
     - name: Restore the Hestia binary
       id: hestia-binary
       if: steps.prepare.outputs.backend == 'hestia'
@@ -138,14 +138,26 @@ runs:
         path: ${{ runner.temp }}/setup-nix-hestia-binary
         key: setup-nix-hestia-binary-x-ryoppippi-hestia-v3.1.0-x6-${{ runner.os }}-${{ runner.arch }}
 
+    # Hestia's own lookup shares its token with the daemon, which must not get
+    # one on a separate cache proxy; unauthenticated, the lookup hits the
+    # per-IP rate limit on shared runner addresses.
+    - name: Verify the Hestia binary
+      id: hestia-verified
+      if: steps.prepare.outputs.backend == 'hestia'
+      uses: $/internal/hestia-binary
+      with:
+        repository: x-ryoppippi/hestia
+        version: v3.1.0-x6
+        directory: ${{ runner.temp }}/setup-nix-hestia-binary
+        token: ${{ github.token }}
+
     - name: Start Hestia binary cache
       if: steps.prepare.outputs.backend == 'hestia'
       uses: x-ryoppippi/hestia@7c4b2995221adae5d0636236457d72412fd2b7ae # v3.1.0-x6
       env:
         GITHUB_TOKEN: ''
       with:
-        version: v3.1.0-x6
-        binary-cache-dir: ${{ runner.temp }}/setup-nix-hestia-binary
+        binary: ${{ steps.hestia-verified.outputs.binary }}
         # GitHub's REST inventory cannot describe a runner's separate cache proxy.
         github-token: ${{ steps.cache-service.outputs.github-cache == 'true' && github.token || '' }}
         read-only: ${{ steps.prepare.outputs.writable != 'true' }}
