@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.0.12](https://github.com/x-ryoppippi/setup-nix/compare/v0.0.11...v0.0.12) - 2026-12-05
+
+### Changes
+- ci: run jobs on the largest Blacksmith runners by @ryoppippi in https://github.com/x-ryoppippi/setup-nix/pull/25
+
 ## [v0.0.11](https://github.com/x-ryoppippi/setup-nix/compare/v0.0.10...v0.0.11) - 2026-12-02
 
 ### Changes
