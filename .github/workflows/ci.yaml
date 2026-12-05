@@ -23,7 +23,7 @@ jobs:
             runner: macos-latest
             backend: hestia
           - id: blacksmith-linux
-            runner: blacksmith-4vcpu-ubuntu-2404
+            runner: blacksmith-32vcpu-ubuntu-2404
             backend: sticky
           - id: blacksmith-macos
             runner: blacksmith-12vcpu-macos-26
@@ -106,7 +106,7 @@ jobs:
   # The binary cache hides setup-nix's download path once an entry exists, so
   # verify into an empty directory on every run.
   hestia-download:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
